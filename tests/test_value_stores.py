@@ -146,6 +146,16 @@ class ValueStoresTestCase(TestCase):
                 with TemporaryDirectory() as tempdir:
                     self._staged_write_path_helper(tempdir, use_pathlib_path)
 
+    def test_staged_write_path_cleans_up_if_replace_fails(self):
+        with TemporaryDirectory() as tempdir:
+            target = pathlib.Path(tempdir) / "target"
+            target.mkdir()
+            with self.assertRaises(OSError):
+                with staged_write_path(target) as staging_path:
+                    staging_path.write_text("content")
+            self.assertTrue(target.is_dir())
+            self.assertFalse(staging_path.exists())
+
     def test_touch_file_store(self):
         with TemporaryDirectory() as tempdir:
             p = os.path.join(tempdir, "myfile")

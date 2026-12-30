@@ -10,7 +10,8 @@ There is also a way to reliably recompute everything. When :func:`uberjob.run` i
 stored values whose modified time is older than the fresh time will be considered stale.
 The fresh time is usually persisted using an empty file called the "fresh file", which ensures that rebuilds which
 fail partway through continue correctly upon rerunning.
-Another option is to pass :meth:`datetime.datetime.now`; this can be useful during development.
+Another option is to pass the current time, ``datetime.datetime.now(datetime.timezone.utc)``;
+this can be useful during development.
 
 Example
 -------

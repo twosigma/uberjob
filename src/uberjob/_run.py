@@ -105,6 +105,7 @@ def run(
     :param retry: Optionally specify how many times to attempt each call, or pass a retry decorator.
                   The default behavior is to attempt each call only once.
     :param fresh_time: Stored values older than this will not be used.
+                       A naive datetime is interpreted as UTC, like the modified times of value stores.
     :param progress: Optionally specify how to observe progress.
     :param scheduler: Optionally specify the scheduler, which is used to choose what node to process next.
                       ``'default'`` and ``'random'`` are the available schedulers,

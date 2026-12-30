@@ -31,13 +31,16 @@ def get_modified_time(path: str | pathlib.Path) -> dt.datetime | None:
     """
     Gets the modified time of the path, or ``None`` if it does not exist or is inaccessible.
 
+    The modified time is returned as a timezone-aware UTC datetime, so that it compares correctly with the modified
+    times of other value stores and with ``fresh_time``, whatever the local time zone is.
+
     :param path: The path.
     """
     try:
         t = os.path.getmtime(path)
     except OSError:
         return None
-    return dt.datetime.fromtimestamp(t)
+    return dt.datetime.fromtimestamp(t, dt.timezone.utc)
 
 
 def _try_remove(path):
